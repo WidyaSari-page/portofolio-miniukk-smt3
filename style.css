@@ -21,7 +21,7 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 .header-container {
-    width: 90%;
+    width: min(1000px, 90%);    /* sejajar dengan isi halaman, selalu di tengah */
     margin: auto;
     display: flex;
     justify-content: space-between;
@@ -70,6 +70,9 @@ body {
 .scroll-area {
     flex: 1 1 0;
     min-height: 0;           /* wajib agar bisa di-scroll di dalam flex */
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;          /* tidak ada geser kiri-kanan */
     overflow-y: auto;
     scroll-behavior: smooth;
     scrollbar-width: none;       /* sembunyikan scrollbar di Firefox */
@@ -79,9 +82,10 @@ body {
     display: none;               /* sembunyikan scrollbar di Chrome, Edge, Safari */
 }
 .page-wrapper {
-    width: 100%;
-    margin: 0;
-    padding: 20px max(5%, calc((100% - 1000px) / 2)) 40px;
+    flex: 1 0 auto;              /* mengisi ruang kosong, footer tetap di dasar */
+    width: min(1000px, 90%);     /* lebar isi, otomatis di tengah */
+    margin: 0 auto;
+    padding: 20px 0 40px;
 }
 
 /* Semua section tampil berurutan; menu hanya menggulir ke bagian yang dituju */
@@ -107,7 +111,7 @@ body {
 .card-box,
 .form-section {
     max-width: 650px;
-    margin: 30px 0;
+    margin: 30px auto;           /* di tengah */
 }
 .card-box.wide {
     max-width: 100%;
@@ -281,7 +285,7 @@ body {
 }
 .footer-col {
     flex: 1;
-    min-width: 250px;
+    min-width: min(250px, 100%);
 }
 .footer-col h4 {
     margin: 0 0 15px;
@@ -306,6 +310,8 @@ body {
     color: lightslategray;
 }
 .map-col iframe {
+    display: block;
+    width: 100%;
     height: 200px;
     border-radius: 8px;
 }
@@ -373,5 +379,91 @@ body {
 @media (max-width: 700px) {
     .project-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ============ RESPONSIF LENGKAP ============ */
+img {
+    max-width: 100%;
+}
+.card-box img {
+    height: auto;
+}
+
+/* Layar sangat besar */
+@media (min-width: 1600px) {
+    .header-container,
+    .page-wrapper {
+        width: min(1200px, 90%);
+    }
+    .footer-container {
+        max-width: 1200px;
+    }
+}
+
+/* Laptop kecil dan tablet */
+@media (max-width: 1024px) {
+    .cert-grid,
+    .galery-grid:not(.project-grid) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet portrait dan HP besar */
+@media (max-width: 700px) {
+    .header-container {
+        padding: 10px 0;
+    }
+    .brand h1 {
+        font-size: 22px;
+    }
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+    .main-nav a {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    .welcome h1 {
+        font-size: 24px;
+    }
+    .footer-col {
+        flex: 1 1 100%;
+    }
+}
+
+/* HP: form disusun ke bawah */
+@media (max-width: 600px) {
+    .simple-form-table table,
+    .simple-form-table tbody,
+    .simple-form-table tr,
+    .simple-form-table td {
+        display: block;
+        width: 100%;
+    }
+    .simple-form-table td {
+        padding: 4px 0;
+    }
+    .simple-form-table .colon {
+        display: none;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+    .cert-grid,
+    .galery-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-wrapper {
+        padding: 12px 0 30px;
+    }
+    .footer-container {
+        padding: 20px 0 14px;
+    }
+    .footer-bottom {
+        font-size: 12px;
     }
 }
