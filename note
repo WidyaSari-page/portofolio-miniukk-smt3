@@ -49,3 +49,10 @@ coba akses di browser menggunakan http://localhost:8084
 
 jika kamu cek menggunakan docker ps maka nanti akan ada 4 container.
 jika semua web berharil di akses berarti berhasil.
+
+
+docker pull httpd:2.4
+docker pull nginx:latest
+
+docker build -t web4_nginx portofolio-miniukk-smt3
+docker run -d -p 8084:80 --name web4 web4_nginx
