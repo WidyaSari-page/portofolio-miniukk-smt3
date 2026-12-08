@@ -1,0 +1,51 @@
+LANGKAH-LANGKAH MENGERJAKAN SYSADMIN lewat terminal atau CMD
+
+git pull httpd:2.4
+git pull nginx:latest
+
+Buat folder baru contoh --> mini-ukk-sys-nama
+
+WEB1 apache2
+Di dalam folder mini-ukk-sys-nama buat folder bernama Web1_httpd_nama
+Masuk ke Folder Web1 lalu buat file Dockerfile untuk apache2 
+        Dockerfile:
+            FROM httpd:latest
+            COPY nama-repository/ /usr/local/apache2/htdocs/
+            EXPOSE 80
+Jika sudah simpan filenya
+Jika sudah git clone di dalam folder Web1 contoh --> git clone https://github.com/akungithubmu/namarepository
+lanjut buat image di dalam foler Web1 contoh perintah --> docker build -t web1_httpd .
+setelah itu menjalankan aplikasinya contoh perintah --> docker run -d -p 8081:80 --name web1 web1_httpd
+coba akses di browser menggunakan http://localhost:8081
+
+WEB2 apache2
+kembali ke dalam folder mini-ukk-sys-nama tadi lalu copy folder Web1_httpd_nama menjadi Web2_httpd_nama
+setelah itu masuk ke dalam folder web2, masuk lagi kedalah folder hasil git clone git hub kamu, misal hasil git clone folder nya bernama Tugas berarti: cd Tugas
+di dalam folder Tugas edit file style.css dan ubah warnanya saja
+setelah itu simpan dan kembali ke dalam folder Web2 
+membuat images --> docker build -t web2_httpd .
+run --> docker run -d -p 8082:80 --name web2 web2_httpd
+coba akses di browser menggunakan http://localhost:8082
+
+WEB3 nginx
+kembali ke folder mini-ukk-sys-nama lalu copy folder Web2_httpd_nama menjadi Web3_nginx_nama
+masuk ke folder web3, lalu edit file Dockerfilenya menjadi:
+        Dockerfile:
+            FROM nginx:latest
+            COPY nama-repository/ /usr/share/nginx/html/
+            EXPOSE 80
+simpan filenya 
+masuk ke folder github, lalu edit syle.css nya, simpan lalu buat images
+images --> docker build -t web3_nginx .
+run --> docker run -d -p 8083:80 --name web3 web3_nginx
+coba akses di browser menggunakan http://localhost:8083
+
+WEB4 nginx
+kembali ke folder mini-ukk-sys-nama lalu copy folder Web3_nginx_nama menjadi Web4_nginx_nama
+masuk ke folder web4, masuk lagi ke folder github lalu edit stye.css, lalu simpan
+buat images --> docker build -t web4_nginx .
+run --> docker run -d -p 8084:80 --name web4 web4_nginx
+coba akses di browser menggunakan http://localhost:8084
+
+jika kamu cek menggunakan docker ps maka nanti akan ada 4 container.
+jika semua web berharil di akses berarti berhasil.
